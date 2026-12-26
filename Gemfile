@@ -34,8 +34,8 @@ gem "bootsnap", require: false
 # Add HTTP asset caching/compression and X-Sendfile acceleration to Puma [https://github.com/basecamp/thruster/]
 gem "thruster", require: false
 
-# 写真を縮めるための部品
-gem "ruby-vips", "~> 2.2", require: "vips"
+# 写真を縮めるための部品（使うときに app/models/profile_photo.rb で読み込む）
+gem "ruby-vips", "~> 2.2", require: false
 
 group :development, :test do
   # テストを書くための道具

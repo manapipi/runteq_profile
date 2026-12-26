@@ -1,3 +1,5 @@
+require "vips"
+
 # プロフの写真。小さく縮めて、データベースに入れる
 class ProfilePhoto < ApplicationRecord
   SIZE = 480
