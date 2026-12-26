@@ -1,0 +1,23 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  host: db
+  username: postgres
+  password: password
+  database: runteq_profile_development
+
+test:
+  <<: *default
+  host: db
+  username: postgres
+  password: password
+  database: runteq_profile_test
+
+# 公開するときは、接続先を環境変数で渡す
+production:
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>

@@ -1,0 +1,9 @@
+# 開発用の環境（パソコンの中で動かすとき用）
+FROM ruby:3.4
+
+# PostgreSQL につなぐ部品と、画像を小さくする部品
+RUN apt-get update && apt-get install -y build-essential libpq-dev postgresql-client libvips
+
+WORKDIR /runteq_profile
+
+RUN gem install rails -v "~> 8.1.0"
