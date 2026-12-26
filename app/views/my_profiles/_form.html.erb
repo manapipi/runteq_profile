@@ -26,8 +26,8 @@
         <%= f.label :photo %>
         <%= f.file_field :photo, accept: Profile::PHOTO_TYPES.join(",") %>
         <p class="help"><%= t(".photo_help") %></p>
-        <% if profile.persisted? && profile.photo.attached? %>
-          <label class="choice"><%= check_box_tag :remove_photo, "1", false %><%= t(".remove_photo") %></label>
+        <% if profile.persisted? && profile.photo? %>
+          <label class="choice"><%= f.check_box :remove_photo %><%= t(".remove_photo") %></label>
         <% end %>
       </div>
     </div>

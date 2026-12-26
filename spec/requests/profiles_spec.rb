@@ -45,8 +45,22 @@ RSpec.describe "プロフ", type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.media_type).to eq("image/webp")
 
-      patch my_profile_path, params: { remove_photo: "1", profile: { nickname: "そらまめ" } }
-      expect(profile.reload.photo).not_to be_attached
+      patch my_profile_path, params: { profile: { nickname: "そらまめ", remove_photo: "1" } }
+      expect(profile.reload).not_to be_photo
+      expect(ProfilePhoto.count).to eq(0)
+    end
+
+    it "写真を変えずに保存しても、写真は消えない" do
+      profile = create_profile(user, photo: fixture_file_upload("photo.png", "image/png"))
+      patch my_profile_path, params: { profile: { nickname: "えだまめ", remove_photo: "0" } }
+      expect(profile.reload).to be_photo
+      expect(ProfilePhoto.count).to eq(1)
+    end
+
+    it "画像ではないファイルは、写真にできない" do
+      post my_profile_path, params: { profile: { nickname: "そらまめ", term: 72, visibility: "everyone", photo: fixture_file_upload("not_image.png", "image/png") } }
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(Profile.count).to eq(0)
     end
   end
 

@@ -1,0 +1,20 @@
+# Render で公開するときの設定
+services:
+  - type: web
+    name: runteq-profile
+    runtime: docker
+    plan: free
+    region: singapore
+    # GitHub の自動チェックが通ったときだけ、公開中のアプリを更新する
+    autoDeployTrigger: checksPass
+    healthCheckPath: /up
+    envVars:
+      - key: HTTP_PORT
+        value: 10000
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      # 次の 2 つは秘密の値なので、Render の画面で入れる
+      - key: DATABASE_URL
+        sync: false
+      - key: SIGNUP_PASSCODE
+        sync: false

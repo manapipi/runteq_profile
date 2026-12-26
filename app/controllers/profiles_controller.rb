@@ -3,12 +3,12 @@ class ProfilesController < ApplicationController
 
   def show; end
 
-  # 写真も、プロフを見てもよい人だけに渡す。撮った場所などの情報は消す
+  # 写真も、プロフを見てもよい人だけに渡す
   def photo
-    return head(:not_found) unless @profile.photo.attached?
+    photo = @profile.stored_photo
+    return head(:not_found) unless photo
 
-    image = @profile.photo.variant(resize_to_fill: [ 480, 480 ], format: :webp, saver: { strip: true }).processed.image
-    send_data image.download, type: "image/webp", disposition: "inline"
+    send_data photo.data, type: "image/webp", disposition: "inline"
   end
 
   private

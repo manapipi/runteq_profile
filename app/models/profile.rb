@@ -1,3 +1,5 @@
+require "marcel"
+
 class Profile < ApplicationRecord
   QUIZZES = %i[ night_person shy indoor likes_takenoko likes_cats plans_trips ].freeze
   SHORT_ANSWERS = %i[
@@ -17,7 +19,10 @@ class Profile < ApplicationRecord
   ].freeze
 
   belongs_to :user
-  has_one_attached :photo
+  has_one :stored_photo, class_name: "ProfilePhoto", dependent: :destroy
+
+  # 画面から送られてくる写真と、「今の写真を消す」のチェック
+  attr_accessor :photo, :remove_photo
 
   enum :visibility, { hidden: 0, same_term: 1, everyone: 2 }, prefix: true, validate: true
 
@@ -36,6 +41,9 @@ class Profile < ApplicationRecord
   validate :birthday_must_exist
   validate :photo_must_be_small_image
 
+  before_save :mark_photo
+  after_save :store_photo
+
   # user が見てもよいプロフだけを取り出す。一覧も詳細も、必ずここを通す
   def self.visible_to(user)
     profiles = visibility_everyone.or(where(user_id: user.id))
@@ -48,11 +56,15 @@ class Profile < ApplicationRecord
     return all if word.blank?
 
     pattern = "%#{sanitize_sql_like(word.strip)}%"
-    where(SEARCH_COLUMNS.map { |column| "#{column} ILIKE :pattern" }.join(" OR "), pattern: pattern)
+    where(SEARCH_COLUMNS.map { |column| arel_table[column].matches(pattern) }.reduce(:or))
   end
 
   def owned_by?(user)
     user_id == user.id
+  end
+
+  def photo?
+    photo_updated_at.present?
   end
 
   def birthday?
@@ -85,9 +97,31 @@ class Profile < ApplicationRecord
   end
 
   def photo_must_be_small_image
-    return unless photo.attached?
+    @photo_data = nil
+    return if photo.blank?
+    return errors.add(:photo, :invalid_type) unless photo.respond_to?(:tempfile)
+    return errors.add(:photo, :too_big) if photo.size > 5.megabytes
 
-    errors.add(:photo, :invalid_type) unless photo.content_type.in?(PHOTO_TYPES)
-    errors.add(:photo, :too_big) if photo.byte_size > 5.megabytes
+    # ファイル名ではなく、中身を見て画像かどうかを確かめる
+    type = File.open(photo.path) { |file| Marcel::MimeType.for(file) }
+    @photo_data = ProfilePhoto.shrink(photo.path) if type.in?(PHOTO_TYPES)
+    errors.add(:photo, :invalid_type) unless @photo_data
+  end
+
+  def remove_photo?
+    @photo_data.nil? && remove_photo == "1"
+  end
+
+  def mark_photo
+    self.photo_updated_at = Time.current if @photo_data
+    self.photo_updated_at = nil if remove_photo?
+  end
+
+  def store_photo
+    if @photo_data
+      (stored_photo || build_stored_photo).update!(data: @photo_data)
+    elsif remove_photo?
+      stored_photo&.destroy!
+    end
   end
 end

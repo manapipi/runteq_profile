@@ -9,7 +9,7 @@ class HomeController < ApplicationController
     visible_profiles = Profile.visible_to(current_user)
     @terms = visible_profiles.where.not(term: nil).distinct.order(term: :desc).pluck(:term)
 
-    @profiles = visible_profiles.search(@word).with_attached_photo.order(Profile.arel_table[:term].desc.nulls_last, id: :desc)
+    @profiles = visible_profiles.search(@word).order(Profile.arel_table[:term].desc.nulls_last, id: :desc)
     @profiles = @profiles.where(term: @term) if @term
     @profiles = @profiles.where(staff: true) if @staff_only
   end

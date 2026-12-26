@@ -5,14 +5,14 @@ default: &default
 
 development:
   <<: *default
-  host: db
+  host: <%= ENV.fetch("DB_HOST", "db") %>
   username: postgres
   password: password
   database: runteq_profile_development
 
 test:
   <<: *default
-  host: db
+  host: <%= ENV.fetch("DB_HOST", "db") %>
   username: postgres
   password: password
   database: runteq_profile_test

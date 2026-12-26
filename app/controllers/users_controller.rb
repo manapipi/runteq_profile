@@ -3,7 +3,7 @@ class UsersController < ApplicationController
   before_action :redirect_if_logged_in
 
   # 合言葉を何度も試されないように、回数を制限する
-  rate_limit to: 10, within: 3.minutes, only: :create,
+  rate_limit to: 30, within: 3.minutes, only: :create,
              with: -> { redirect_to signup_path, alert: t("flash.too_many_requests") }
 
   def new

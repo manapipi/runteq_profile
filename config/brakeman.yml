@@ -1,0 +1,4 @@
+---
+# https_url は https:// から始まる URL しか返さないので、リンクに使ってよい
+:url_safe_methods:
+- :https_url

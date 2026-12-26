@@ -6,12 +6,12 @@
   <div class="card-body">
     <section class="profile-top">
       <div class="profile-side">
-        <% if @profile.photo.attached? %>
-          <%= image_tag photo_profile_path(@profile, v: @profile.photo.blob_id), alt: t(".photo_alt", name: @profile.nickname), class: "profile-photo" %>
+        <% if @profile.photo? %>
+          <%= image_tag photo_profile_path(@profile, v: @profile.photo_updated_at.to_i), alt: t(".photo_alt", name: @profile.nickname), class: "profile-photo" %>
         <% else %>
           <span class="profile-photo" aria-hidden="true"><%= @profile.nickname.first %></span>
         <% end %>
-        <%= link_to t(".portfolio"), @profile.portfolio_url, target: "_blank", rel: "noopener noreferrer" if @profile.portfolio_url.present? %>
+        <%= link_to t(".portfolio"), https_url(@profile.portfolio_url), target: "_blank", rel: "noopener noreferrer" if @profile.portfolio_url.present? %>
       </div>
       <div class="profile-lines">
         <h1><%= @profile.nickname %></h1>

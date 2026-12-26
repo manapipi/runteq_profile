@@ -33,9 +33,18 @@
 | million_yen / magic / desert_island | text | 100万円、魔法、無人島 |
 | favorite_topic / message | text | ふられると喜ぶ話題、みんなへひとこと |
 
-- 写真は Active Storage（Rails の画像保存機能）を使うので、カラムは作らない
+- photo_updated_at（datetime）：写真を最後に変えた日時。写真がないときは空
 - 星座は誕生日から計算するので、保存しない
 - ○×は、○ = true、× = false、答えていない = 空（nil）
+
+## profile_photos（写真の中身）
+
+| カラム | 型 | 内容 |
+|---|---|---|
+| profile_id | bigint | どのプロフの写真か。必須、重複なし |
+| data | binary | 480×480 の WebP に縮めた写真。必須 |
+
+公開先のサーバーに保存したファイルは消えてしまうので、写真もデータベースに入れる。
 
 ## 見られる人のルール
 

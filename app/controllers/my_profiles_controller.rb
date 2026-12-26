@@ -25,7 +25,6 @@ class MyProfilesController < ApplicationController
 
   def update
     if @profile.update(profile_params)
-      @profile.photo.purge if params[:remove_photo] == "1" && profile_params[:photo].blank?
       redirect_to profile_path(@profile), notice: t(".success")
     else
       render :edit, status: :unprocessable_content
@@ -46,7 +45,7 @@ class MyProfilesController < ApplicationController
 
   def profile_params
     params.expect(profile: [
-      :nickname, :term, :staff, :visibility, :birth_month, :birth_day, :photo, :portfolio_url,
+      :nickname, :term, :staff, :visibility, :birth_month, :birth_day, :photo, :remove_photo, :portfolio_url,
       *Profile::SHORT_ANSWERS, *Profile::LONG_ANSWERS, *Profile::QUIZZES
     ])
   end

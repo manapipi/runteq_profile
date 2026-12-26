@@ -3,7 +3,8 @@ class SessionsController < ApplicationController
   before_action :redirect_if_logged_in, only: %i[ new create ]
 
   # パスワードを何度も試されないように、回数を制限する
-  rate_limit to: 10, within: 3.minutes, only: :create,
+  # （同じ場所から大勢が使っても困らないように、メールアドレスごとに数える）
+  rate_limit to: 10, within: 3.minutes, only: :create, by: -> { params[:email].to_s.strip.downcase },
              with: -> { redirect_to login_path, alert: t("flash.too_many_requests") }
 
   def new; end

@@ -50,6 +50,13 @@ docker compose exec web bundle exec rails db:prepare
 
 テストは `docker compose exec web bundle exec rspec` で実行する。
 
+## 公開
+
+アプリは Render（設定は `render.yaml`）、データベースは Neon に置く。次の値は Render の画面で入れる。
+
+- `DATABASE_URL`：Neon の接続先
+- `SIGNUP_PASSCODE`：公開用の合言葉
+
 ## 設計
 
 データベースの設計は [docs/data-model.md](docs/data-model.md) にある。

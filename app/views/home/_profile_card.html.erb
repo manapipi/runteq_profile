@@ -2,8 +2,8 @@
   <div class="card-holes note-<%= card_color(profile) %>" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
   <div class="card-body">
     <div class="profile-card-head">
-      <% if profile.photo.attached? %>
-        <%= image_tag photo_profile_path(profile, v: profile.photo.blob_id), alt: "", loading: "lazy", class: "avatar" %>
+      <% if profile.photo? %>
+        <%= image_tag photo_profile_path(profile, v: profile.photo_updated_at.to_i), alt: "", loading: "lazy", class: "avatar" %>
       <% else %>
         <span class="avatar note-<%= card_color(profile) %>" aria-hidden="true"><%= profile.nickname.first %></span>
       <% end %>
