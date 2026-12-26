@@ -1,0 +1,15 @@
+<section class="visibility">
+  <div class="visibility-head">
+    <h2><%= t(".title") %></h2>
+    <%= link_to t(".edit"), edit_my_profile_path %>
+  </div>
+  <div class="visibility-buttons">
+    <% %w[ everyone same_term hidden ].each do |visibility| %>
+      <% selected = profile.visibility == visibility %>
+      <%= button_to t("visibility.#{visibility}.label"), my_profile_visibility_path, method: :patch,
+            params: { profile: { visibility: visibility } }, aria: { pressed: selected },
+            class: selected ? "button" : "button button-sub" %>
+    <% end %>
+  </div>
+  <p><%= t("visibility.#{profile.visibility}.help") %></p>
+</section>

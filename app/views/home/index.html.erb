@@ -2,6 +2,12 @@
   <div class="card-holes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
   <div class="card-body">
     <h1><%= t(".title") %></h1>
-    <p><%= t(".message") %></p>
+    <% if @profile %>
+      <p><%= t(".list_message") %></p>
+      <p><%= link_to t(".show"), my_profile_path, class: "button" %></p>
+    <% else %>
+      <p><%= t(".write_message") %></p>
+      <p><%= link_to t(".write"), new_my_profile_path, class: "button" %></p>
+    <% end %>
   </div>
 </div>

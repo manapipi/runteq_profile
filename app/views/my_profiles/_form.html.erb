@@ -1,0 +1,110 @@
+<%= form_with model: profile, url: my_profile_path, method: (profile.persisted? ? :patch : :post), class: "form" do |f| %>
+  <%= render "shared/errors", model: profile %>
+
+  <section class="form-section">
+    <h2><%= t(".about_me") %></h2>
+    <div class="form-grid">
+      <div class="field">
+        <%= f.label :nickname, t(".nickname") %>
+        <%= f.text_field :nickname, required: true, maxlength: 20 %>
+      </div>
+      <div class="field">
+        <%= f.label :term, t(".term") %>
+        <%= f.number_field :term, required: true, min: 1, max: 999, inputmode: "numeric", placeholder: t(".term_placeholder") %>
+      </div>
+      <div class="field">
+        <%= f.label :birth_month %>
+        <%= f.select :birth_month, (1..12).map { |month| [ "#{month}月", month ] }, include_blank: t(".blank") %>
+      </div>
+      <div class="field">
+        <%= f.label :birth_day %>
+        <%= f.select :birth_day, (1..31).map { |day| [ "#{day}日", day ] }, include_blank: t(".blank") %>
+      </div>
+      <div class="field">
+        <%= f.label :hobby %>
+        <%= f.text_field :hobby, maxlength: 50 %>
+      </div>
+      <div class="field">
+        <%= f.label :day_off %>
+        <%= f.text_field :day_off, maxlength: 50 %>
+      </div>
+      <div class="field">
+        <%= f.label :photo %>
+        <%= f.file_field :photo, accept: Profile::PHOTO_TYPES.join(",") %>
+        <p class="help"><%= t(".photo_help") %></p>
+        <% if profile.persisted? && profile.photo.attached? %>
+          <label class="choice"><%= check_box_tag :remove_photo, "1", false %><%= t(".remove_photo") %></label>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2><%= t(".programming") %></h2>
+    <div class="form-grid">
+      <% %i[ reason learning study_time ].each do |name| %>
+        <div class="field">
+          <%= f.label name %>
+          <%= f.text_field name, maxlength: 50 %>
+        </div>
+      <% end %>
+      <% %i[ achievement recent_error ].each do |name| %>
+        <div class="field">
+          <%= f.label name %>
+          <%= f.text_area name, rows: 2, maxlength: 200 %>
+        </div>
+      <% end %>
+      <div class="field">
+        <%= f.label :github_url %>
+        <%= f.url_field :github_url, placeholder: "https://github.com/ユーザー名" %>
+      </div>
+      <div class="field">
+        <%= f.label :x_url %>
+        <%= f.url_field :x_url, placeholder: "https://x.com/ユーザー名" %>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2><%= t(".quiz") %></h2>
+    <div class="form-grid">
+      <% Profile::QUIZZES.each do |quiz| %>
+        <fieldset class="field">
+          <legend><%= Profile.human_attribute_name(quiz) %></legend>
+          <div class="choices">
+            <label class="choice"><%= f.radio_button quiz, true %>○</label>
+            <label class="choice"><%= f.radio_button quiz, false %>×</label>
+            <label class="choice"><%= f.radio_button quiz, "" %><%= t(".no_answer") %></label>
+          </div>
+        </fieldset>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2><%= t(".future") %></h2>
+    <div class="form-grid">
+      <% %i[ dream_app million_yen after_graduation message ].each do |name| %>
+        <div class="field">
+          <%= f.label name %>
+          <%= f.text_area name, rows: 2, maxlength: 200 %>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <fieldset class="visibility-field">
+    <legend><%= Profile.human_attribute_name(:visibility) %></legend>
+    <div class="choices">
+      <% %w[ everyone same_term hidden ].each do |visibility| %>
+        <label class="choice choice-box">
+          <%= f.radio_button :visibility, visibility %>
+          <span><strong><%= t("visibility.#{visibility}.label") %></strong><br><%= t("visibility.#{visibility}.help") %></span>
+        </label>
+      <% end %>
+    </div>
+    <p><%= t(".visibility_help") %></p>
+  </fieldset>
+
+  <%= f.submit t(".submit"), class: "button button-wide" %>
+<% end %>

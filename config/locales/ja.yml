@@ -9,6 +9,7 @@ ja:
         password: パスワード
         password_confirmation: パスワード（確認）
   header:
+    my_profile: 自分のプロフ
     login: ログイン
     logout: ログアウト
     signup: 登録する
@@ -18,7 +19,10 @@ ja:
   home:
     index:
       title: ようこそ！
-      message: ここに、みんなのプロフィールが並びます。ただいま準備中です。
+      write_message: まずは、自分のプロフを書いてみよう！
+      write: プロフを書く
+      list_message: ここに、みんなのプロフが並びます。ただいま準備中です。
+      show: 自分のプロフを見る
   users:
     new:
       title: プロフ帳に登録する
@@ -29,7 +33,7 @@ ja:
       submit: 登録する
       to_login: 登録済みの人はログイン
     create:
-      success: 登録しました！
+      success: 登録しました！つづけてプロフを書いてみよう
       wrong_passcode: 合言葉がちがいます
   sessions:
     new:

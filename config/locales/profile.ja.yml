@@ -1,0 +1,94 @@
+ja:
+  activerecord:
+    models:
+      profile: プロフ
+    attributes:
+      profile:
+        nickname: ニックネーム
+        term: 期
+        visibility: だれに見せる？
+        birth_month: 誕生日（月）
+        birth_day: 誕生日（日）
+        photo: 写真・似顔絵
+        hobby: 趣味
+        day_off: 休日にしていること
+        reason: 始めたきっかけ
+        learning: いま勉強中のこと
+        study_time: よく勉強する時間
+        achievement: 最近できるようになったこと
+        recent_error: 最近ハマったエラー
+        github_url: GitHub の URL
+        x_url: X の URL
+        night_person: 朝より夜のほうが集中できる
+        shy: 実は人見知り
+        likes_errors: エラーが出ると燃える
+        likes_backend: 見た目より裏側を作るのが好き
+        indoor: アウトドアよりインドア
+        afraid_of_terminal: 黒い画面がまだこわい
+        dream_app: もし、どんなアプリでも作れたら？
+        million_yen: もし100万円当たったら？
+        after_graduation: 卒業したらやりたいことは？
+        message: RUNTEQのみんなへひとこと
+    errors:
+      models:
+        profile:
+          attributes:
+            base:
+              invalid_birthday: 誕生日は、月と日を正しい組み合わせで選んでください
+            photo:
+              invalid_type: は PNG・JPEG・WebP の画像を選んでください
+              too_big: は 5MB までの画像を選んでください
+            github_url:
+              github_url: は https://github.com/ から始まる形で入れてください
+            x_url:
+              x_url: は https://x.com/ から始まる形で入れてください
+  visibility:
+    everyone:
+      label: 全員に公開
+      help: ログインしたRUNTEQ生みんなが見られます
+    same_term:
+      label: 同じ期だけ
+      help: 自分と同じ期の人だけが見られます
+    hidden:
+      label: 非公開
+      help: 自分だけが見られます。書いた内容は消えません
+  my_profiles:
+    new:
+      title: プロフを書く
+    edit:
+      title: プロフを書きなおす
+    create:
+      success: プロフを保存しました！
+    update:
+      success: プロフを書きなおしました！
+    form:
+      guide: 必須はニックネームと期だけ。空欄の質問は、プロフに出ません。
+      about_me: わたしのこと
+      programming: プログラミングのこと
+      quiz: ○×コーナー
+      future: もしも・これから
+      nickname: ニックネーム（必須）
+      term: 期（必須・数字だけ）
+      term_placeholder: "例：72"
+      blank: 選ばない
+      photo_help: 5MBまでのPNG・JPEG・WebP
+      remove_photo: 今の写真を消す
+      no_answer: 答えない
+      visibility_help: あとから、いつでも変えられます。
+      submit: 保存する
+  profiles:
+    show:
+      quiz: ○×コーナー
+      github: GitHub を見る
+      x: X を見る
+      photo_alt: "%{name}さんの写真"
+    visibility:
+      title: 公開範囲（自分だけに見える欄）
+      edit: プロフを書きなおす
+  visibilities:
+    update:
+      success:
+        everyone: 全員に公開しました
+        same_term: 同じ期の人だけに公開しました
+        hidden: 非公開にしました
+      failure: 公開範囲を変えられませんでした

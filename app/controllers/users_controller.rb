@@ -18,7 +18,7 @@ class UsersController < ApplicationController
       render :new, status: :unprocessable_content
     elsif @user.save
       log_in(@user)
-      redirect_to root_path, notice: t(".success")
+      redirect_to new_my_profile_path, notice: t(".success")
     else
       render :new, status: :unprocessable_content
     end

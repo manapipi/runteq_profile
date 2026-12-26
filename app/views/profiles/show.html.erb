@@ -1,0 +1,60 @@
+<% content_for :title, @profile.nickname %>
+<%= render "visibility", profile: @profile if @profile.owned_by?(current_user) %>
+
+<article class="card">
+  <div class="card-holes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="card-body">
+    <section class="profile-top">
+      <div class="profile-side">
+        <% if @profile.photo.attached? %>
+          <%= image_tag photo_profile_path(@profile, v: @profile.photo.blob_id), alt: t(".photo_alt", name: @profile.nickname), class: "profile-photo" %>
+        <% else %>
+          <span class="profile-photo" aria-hidden="true"><%= @profile.nickname.first %></span>
+        <% end %>
+        <%= link_to t(".github"), @profile.github_url, target: "_blank", rel: "noopener" if @profile.github_url.present? %>
+        <%= link_to t(".x"), @profile.x_url, target: "_blank", rel: "noopener" if @profile.x_url.present? %>
+      </div>
+      <div class="profile-lines">
+        <h1><%= @profile.nickname %></h1>
+        <p><%= marker("#{@profile.term}期", :pink) %> だよ！</p>
+        <% if @profile.birthday? %>
+          <p><%= marker("#{@profile.birth_month}月#{@profile.birth_day}日", :yellow) %> 生まれの <%= marker(@profile.zodiac_sign, :yellow) %></p>
+        <% end %>
+        <% if @profile.reason.present? %><p>プログラミングを始めたきっかけは <%= marker(@profile.reason, :green) %></p><% end %>
+        <% if @profile.learning.present? %><p>いま勉強中なのは <%= marker(@profile.learning, :blue) %></p><% end %>
+        <% if @profile.study_time.present? %><p>よく勉強する時間は <%= marker(@profile.study_time, :purple) %></p><% end %>
+        <% if @profile.hobby.present? %><p>趣味は <%= marker(@profile.hobby, :pink) %></p><% end %>
+        <% if @profile.day_off.present? %><p>休日にしていることは <%= marker(@profile.day_off, :orange) %></p><% end %>
+      </div>
+    </section>
+
+    <div class="profile-grid">
+      <% { achievement: :pink, recent_error: :blue, dream_app: :green, million_yen: :orange, after_graduation: :purple }.each do |name, color| %>
+        <% if @profile[name].present? %>
+          <section class="note note-<%= color %>">
+            <h2><%= Profile.human_attribute_name(name) %></h2>
+            <p><%= @profile[name] %></p>
+          </section>
+        <% end %>
+      <% end %>
+    </div>
+
+    <% if @profile.answered_quizzes.any? %>
+      <section class="quiz">
+        <h2><%= t(".quiz") %></h2>
+        <dl>
+          <% @profile.answered_quizzes.each do |quiz| %>
+            <div><dt><%= Profile.human_attribute_name(quiz) %></dt><dd class="<%= @profile[quiz] ? "quiz-yes" : "quiz-no" %>"><%= @profile[quiz] ? "○" : "×" %></dd></div>
+          <% end %>
+        </dl>
+      </section>
+    <% end %>
+
+    <% if @profile.message.present? %>
+      <section class="note note-yellow">
+        <h2><%= Profile.human_attribute_name(:message) %></h2>
+        <p><%= @profile.message %></p>
+      </section>
+    <% end %>
+  </div>
+</article>

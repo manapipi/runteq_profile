@@ -2,6 +2,7 @@
   <%= link_to t("app_name"), root_path, class: "header-title" %>
   <nav class="header-nav">
     <% if logged_in? %>
+      <%= link_to t("header.my_profile"), my_profile_path, class: "button" %>
       <%= button_to t("header.logout"), logout_path, method: :delete, class: "button button-sub" %>
     <% else %>
       <%= link_to t("header.login"), login_path, class: "button button-sub" %>

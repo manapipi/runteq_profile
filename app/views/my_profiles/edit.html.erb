@@ -1,0 +1,9 @@
+<% content_for :title, t(".title") %>
+<div class="card card-form">
+  <div class="card-holes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="card-body">
+    <h1><%= t(".title") %></h1>
+    <p><%= t("my_profiles.form.guide") %></p>
+    <%= render "form", profile: @profile %>
+  </div>
+</div>
