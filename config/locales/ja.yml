@@ -1,0 +1,43 @@
+ja:
+  app_name: みんなのプロフ帳
+  activerecord:
+    models:
+      user: ユーザー
+    attributes:
+      user:
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード（確認）
+  header:
+    login: ログイン
+    logout: ログアウト
+    signup: 登録する
+  flash:
+    require_login: ログインしてください
+    too_many_requests: 回数が多すぎます。少し待ってから、もう一度ためしてください
+  home:
+    index:
+      title: ようこそ！
+      message: ここに、みんなのプロフィールが並びます。ただいま準備中です。
+  users:
+    new:
+      title: プロフ帳に登録する
+      passcode: 合言葉
+      passcode_help: RUNTEQ生に伝えている合言葉を入れてください
+      email_help: ログインに使います。ほかの人には見えません
+      password: パスワード（8文字以上）
+      submit: 登録する
+      to_login: 登録済みの人はログイン
+    create:
+      success: 登録しました！
+      wrong_passcode: 合言葉がちがいます
+  sessions:
+    new:
+      title: ログイン
+      submit: ログイン
+      to_signup: はじめての人は登録
+    create:
+      success: ログインしました
+      failure: メールアドレスかパスワードがちがいます
+    destroy:
+      success: ログアウトしました

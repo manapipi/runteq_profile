@@ -1,10 +1,82 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+/* プロフ帳の見た目。色はここでまとめて決める */
+:root {
+  --ink: #2b2d5b;
+  --pink: #c2266b;
+  --pink-light: #ffc2dc;
+  --yellow: #ffedb3;
+  --blue: #1f5fbf;
+  --line: #7c88b3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 500;
+  line-height: 1.7;
+  /* 水色のチェック柄 */
+  background-color: #e3f3fb;
+  background-image:
+    linear-gradient(90deg, rgba(120, 190, 230, 0.22) 50%, transparent 50%),
+    linear-gradient(rgba(120, 190, 230, 0.22) 50%, transparent 50%);
+  background-size: 48px 48px;
+}
+
+a { color: var(--blue); }
+a:hover { color: var(--pink); }
+
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+h1 {
+  margin: 0;
+  color: var(--pink);
+  font-family: "Mochiy Pop One", sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.page { max-width: 1160px; margin: 0 auto; padding: 32px 20px 64px; }
+
+/* 上のメニュー */
+.header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+.header-title { color: var(--pink); font-family: "Mochiy Pop One", sans-serif; font-size: 28px; text-decoration: none; }
+.header-nav { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ボタン */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 24px;
+  border: 2px solid var(--ink); border-radius: 24px;
+  background: var(--ink); color: #fff;
+  font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.button:hover { background: var(--pink); border-color: var(--pink); color: #fff; }
+.button-sub { background: #fff; color: var(--ink); }
+.button-wide { width: 100%; }
+
+/* バインダー風のカード */
+.card { overflow: hidden; border: 3px solid var(--ink); border-radius: 24px; background: #fff; }
+.card-narrow { max-width: 480px; margin: 0 auto; }
+.card-holes { display: flex; justify-content: space-around; padding: 12px 24px; border-bottom: 3px solid var(--ink); background: var(--pink-light); }
+.card-holes span { width: 18px; height: 18px; border: 2px solid var(--ink); border-radius: 50%; background: #fff; }
+.card-body { display: flex; flex-direction: column; gap: 20px; padding: 28px; }
+.card-body p { margin: 0; }
+
+/* 入力欄 */
+.form { display: flex; flex-direction: column; gap: 20px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-weight: 700; }
+.field input { width: 100%; min-height: 48px; padding: 0 14px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; }
+.help { font-size: 14px; }
+/* エラーがある欄を Rails が囲む div で、並びが崩れないようにする */
+.field_with_errors { display: contents; }
+
+/* お知らせとエラー */
+.flash { margin: 0 0 20px; padding: 12px 20px; border: 2px solid var(--ink); border-radius: 16px; font-weight: 700; }
+.flash-notice { background: #d3f3d7; }
+.flash-alert { background: var(--yellow); }
+.errors { margin: 0; padding: 12px 20px 12px 36px; border-radius: 16px; background: #ffd9e8; font-weight: 700; }

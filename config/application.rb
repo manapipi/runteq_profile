@@ -38,5 +38,9 @@ module RunteqProfile
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # 画面のことばは日本語、時刻は日本時間にする
+    config.i18n.default_locale = :ja
+    config.time_zone = "Tokyo"
   end
 end

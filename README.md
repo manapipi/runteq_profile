@@ -8,6 +8,8 @@ RUNTEQ生のプロフィールを、1画面でまとめて見られるアプリ�
 
 ## できること（最初の版）
 
+登録・ログインまで作成済み。ほかはこれから作る。
+
 - 合言葉（全員共通）を知っている人だけが、ユーザー登録できる
 - 期は自分で選ぶ（本当にその期かどうかは、アプリでは確かめない）
 - ログインした人だけが、プロフィールを見られる
@@ -24,6 +26,26 @@ RUNTEQ生のプロフィールを、1画面でまとめて見られるアプリ�
 - プログラミング：始めたきっかけ、勉強中のこと、よく勉強する時間、最近できるようになったこと、最近ハマったエラー、GitHub の URL、X の URL
 - ○×コーナー：6問
 - もしも・これから：どんなアプリでも作れたら、100万円当たったら、卒業したらやりたいこと、みんなへひとこと
+
+## 起動のしかた
+
+1. Docker Desktop を開く
+2. 次のコマンドを実行する
+
+```bash
+docker compose up -d
+docker compose exec web bundle exec rails db:prepare
+```
+
+3. http://localhost:3000 を開く
+
+開発用の合言葉は `dev-passcode`。変えるときは `.env` に `SIGNUP_PASSCODE=好きな合言葉` と書く（`.env` は Git に入らない）。
+
+テストは `docker compose exec web bundle exec rspec` で実行する。
+
+## 設計
+
+データベースの設計は [docs/data-model.md](docs/data-model.md) にある。
 
 ## 技術
 
