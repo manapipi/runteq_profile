@@ -1,14 +1,16 @@
-# RUNTEQ生のプロフ帳（仮）
+# みんなのプロフ帳
 
 RUNTEQ生のプロフィールを、1画面でまとめて見られるアプリ。
+
+**公開URL**：https://runteq-profile.onrender.com
+
+登録には、RUNTEQ生向けの合言葉が必要。しばらく使われていないと、開くまでに1分ほどかかることがある。
 
 ## 作った理由
 
 プロフィールが1人ずつのページに分かれていて、みんなの分を一気に見られないから。
 
-## できること（最初の版）
-
-すべて作成済み。
+## できること
 
 - 合言葉（全員共通）を知っている人だけが、ユーザー登録できる
 - 期は自分で選ぶ（本当にその期かどうかは、アプリでは確かめない）
@@ -52,7 +54,7 @@ docker compose exec web bundle exec rails db:prepare
 
 ## 公開
 
-アプリは Render（設定は `render.yaml`）、データベースは Neon に置く。次の値は Render の画面で入れる。
+アプリは Render（設定は `render.yaml`）、データベースと写真は Neon に置いている。次の値は Render の画面で入れる。
 
 - `DATABASE_URL`：Neon の接続先
 - `SIGNUP_PASSCODE`：公開用の合言葉
@@ -63,4 +65,4 @@ docker compose exec web bundle exec rails db:prepare
 
 ## 技術
 
-Ruby 3.4 / Rails 8.1 / PostgreSQL 17 / Docker
+Ruby 3.4 / Rails 8.1 / PostgreSQL / Docker / RSpec / GitHub Actions / Render / Neon
