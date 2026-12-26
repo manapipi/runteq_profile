@@ -1,13 +1,35 @@
-<div class="card">
-  <div class="card-holes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-  <div class="card-body">
-    <h1><%= t(".title") %></h1>
-    <% if @profile %>
-      <p><%= t(".list_message") %></p>
-      <p><%= link_to t(".show"), my_profile_path, class: "button" %></p>
-    <% else %>
-      <p><%= t(".write_message") %></p>
-      <p><%= link_to t(".write"), new_my_profile_path, class: "button" %></p>
-    <% end %>
-  </div>
+<% unless @my_profile %>
+  <section class="invite">
+    <p><%= t(".write_message") %></p>
+    <%= link_to t(".write"), new_my_profile_path, class: "button" %>
+  </section>
+<% end %>
+
+<div class="list-head">
+  <h1><%= @term ? t(".term_title", term: @term) : t(@staff_only ? ".staff_title" : ".title") %></h1>
+  <p><%= t(".count", count: @profiles.size) %></p>
 </div>
+
+<%= form_with url: root_path, method: :get, class: "search" do |f| %>
+  <div class="field">
+    <%= f.label :term, t(".term") %>
+    <%= f.select :term, @terms.map { |term| [ t("belonging.term", term: term), term ] } + [ [ t("belonging.staff"), "staff" ] ], { include_blank: t(".all_terms"), selected: @staff_only ? "staff" : @term&.to_i } %>
+  </div>
+  <div class="field search-word">
+    <%= f.label :word, t(".word") %>
+    <%= f.search_field :word, value: @word, placeholder: t(".word_placeholder") %>
+  </div>
+  <%= f.button t(".search"), type: :submit, name: nil, class: "button" %>
+  <%= link_to t(".my_term"), root_path(term: @my_profile.term), class: "button button-sub" if @my_profile&.term %>
+  <%= link_to t(".reset"), root_path, class: "button button-sub" if @term || @staff_only || @word.present? %>
+<% end %>
+
+<% if @profiles.any? %>
+  <ul class="profile-list">
+    <% @profiles.each do |profile| %>
+      <li><%= render "profile_card", profile: profile %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="empty"><%= t(".empty") %></p>
+<% end %>

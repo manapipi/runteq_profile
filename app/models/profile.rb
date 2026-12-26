@@ -1,7 +1,11 @@
 class Profile < ApplicationRecord
-  QUIZZES = %i[ night_person shy likes_errors likes_backend indoor afraid_of_terminal ].freeze
-  SHORT_ANSWERS = %i[ hobby day_off reason learning study_time ].freeze
-  LONG_ANSWERS = %i[ achievement recent_error dream_app million_yen after_graduation message ].freeze
+  QUIZZES = %i[ night_person shy indoor likes_takenoko likes_cats plans_trips ].freeze
+  SHORT_ANSWERS = %i[
+    personality charm_point hobby day_off favorite_food recommended_snack disliked_food
+    current_obsession favorite_music learning
+  ].freeze
+  LONG_ANSWERS = %i[ secret million_yen magic desert_island favorite_topic message ].freeze
+  SEARCH_COLUMNS = %w[ nickname hobby favorite_food current_obsession favorite_music learning message ].freeze
   PHOTO_TYPES = %w[ image/png image/jpeg image/webp ].freeze
 
   # [ その星座の最後の日（月×100＋日）, 星座 ]
@@ -17,16 +21,18 @@ class Profile < ApplicationRecord
 
   enum :visibility, { hidden: 0, same_term: 1, everyone: 2 }, prefix: true, validate: true
 
-  normalizes :nickname, :github_url, :x_url, with: ->(value) { value.strip }
+  normalizes :nickname, :portfolio_url, with: ->(value) { value.strip }
 
   validates :user_id, uniqueness: true
   validates :nickname, presence: true, length: { maximum: 20 }
-  validates :term, presence: true, numericality: { only_integer: true, in: 1..999, allow_blank: true }
+  # 期は必須。ただし、運営の人はなくてもよい
+  validates :term, presence: true, unless: :staff?
+  validates :term, numericality: { only_integer: true, in: 1..999 }, allow_blank: true
   validates(*SHORT_ANSWERS, length: { maximum: 50 })
   validates(*LONG_ANSWERS, length: { maximum: 200 })
-  # 決まったサイトの URL だけを受け付ける（あやしいリンクを入れられないように）
-  validates :github_url, format: { with: %r{\Ahttps://github\.com/\S+\z}, message: :github_url }, allow_blank: true
-  validates :x_url, format: { with: %r{\Ahttps://(x|twitter)\.com/\S+\z}, message: :x_url }, allow_blank: true
+  # https:// から始まる URL だけを受け付ける（あやしいリンクを入れられないように）
+  validates :portfolio_url, format: { with: %r{\Ahttps://\S+\z}, message: :portfolio_url }, allow_blank: true
+  validate :term_needed_for_same_term
   validate :birthday_must_exist
   validate :photo_must_be_small_image
 
@@ -35,6 +41,14 @@ class Profile < ApplicationRecord
     profiles = visibility_everyone.or(where(user_id: user.id))
     term = where(user_id: user.id).pick(:term)
     term ? profiles.or(visibility_same_term.where(term: term)) : profiles
+  end
+
+  # SEARCH_COLUMNS のどれかに、言葉が入っているプロフを探す
+  def self.search(word)
+    return all if word.blank?
+
+    pattern = "%#{sanitize_sql_like(word.strip)}%"
+    where(SEARCH_COLUMNS.map { |column| "#{column} ILIKE :pattern" }.join(" OR "), pattern: pattern)
   end
 
   def owned_by?(user)
@@ -57,6 +71,10 @@ class Profile < ApplicationRecord
   end
 
   private
+
+  def term_needed_for_same_term
+    errors.add(:base, :same_term_without_term) if visibility_same_term? && term.blank?
+  end
 
   def birthday_must_exist
     return if birth_month.blank? && birth_day.blank?

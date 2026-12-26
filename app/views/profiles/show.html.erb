@@ -11,25 +11,24 @@
         <% else %>
           <span class="profile-photo" aria-hidden="true"><%= @profile.nickname.first %></span>
         <% end %>
-        <%= link_to t(".github"), @profile.github_url, target: "_blank", rel: "noopener" if @profile.github_url.present? %>
-        <%= link_to t(".x"), @profile.x_url, target: "_blank", rel: "noopener" if @profile.x_url.present? %>
+        <%= link_to t(".portfolio"), @profile.portfolio_url, target: "_blank", rel: "noopener noreferrer" if @profile.portfolio_url.present? %>
       </div>
       <div class="profile-lines">
         <h1><%= @profile.nickname %></h1>
-        <p><%= marker("#{@profile.term}期", :pink) %> だよ！</p>
+        <p><%= marker(belonging(@profile), :pink) %> だよ！</p>
         <% if @profile.birthday? %>
           <p><%= marker("#{@profile.birth_month}月#{@profile.birth_day}日", :yellow) %> 生まれの <%= marker(@profile.zodiac_sign, :yellow) %></p>
         <% end %>
-        <% if @profile.reason.present? %><p>プログラミングを始めたきっかけは <%= marker(@profile.reason, :green) %></p><% end %>
-        <% if @profile.learning.present? %><p>いま勉強中なのは <%= marker(@profile.learning, :blue) %></p><% end %>
-        <% if @profile.study_time.present? %><p>よく勉強する時間は <%= marker(@profile.study_time, :purple) %></p><% end %>
-        <% if @profile.hobby.present? %><p>趣味は <%= marker(@profile.hobby, :pink) %></p><% end %>
+        <% if @profile.personality.present? %><p>性格をひとことで言うと <%= marker(@profile.personality, :green) %></p><% end %>
+        <% if @profile.charm_point.present? %><p>チャームポイントは <%= marker(@profile.charm_point, :blue) %></p><% end %>
+        <% if @profile.hobby.present? %><p>趣味は <%= marker(@profile.hobby, :purple) %></p><% end %>
         <% if @profile.day_off.present? %><p>休日にしていることは <%= marker(@profile.day_off, :orange) %></p><% end %>
       </div>
     </section>
 
     <div class="profile-grid">
-      <% { achievement: :pink, recent_error: :blue, dream_app: :green, million_yen: :orange, after_graduation: :purple }.each do |name, color| %>
+      <% { favorite_food: :pink, recommended_snack: :orange, disliked_food: :blue, current_obsession: :green, favorite_music: :purple,
+            secret: :pink, million_yen: :orange, magic: :blue, desert_island: :green, favorite_topic: :purple, learning: :blue }.each do |name, color| %>
         <% if @profile[name].present? %>
           <section class="note note-<%= color %>">
             <h2><%= Profile.human_attribute_name(name) %></h2>

@@ -1,4 +1,16 @@
 module ProfilesHelper
+  CARD_COLORS = %w[ pink blue yellow green orange purple ].freeze
+
+  # プロフごとに、いつも同じ色のカードになるようにする
+  def card_color(profile)
+    CARD_COLORS[profile.id % CARD_COLORS.size]
+  end
+
+  # 「72期」「運営」「72期・運営」のように、その人の所属を表す
+  def belonging(profile)
+    [ (t("belonging.term", term: profile.term) if profile.term), (t("belonging.staff") if profile.staff?) ].compact.join("・")
+  end
+
   # 答えを、プロフ帳らしいマーカー付きの文字にする
   def marker(text, color)
     tag.span(text, class: "marker marker-#{color}")

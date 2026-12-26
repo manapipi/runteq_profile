@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_26_110001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -45,31 +45,36 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_110001) do
   create_table "profiles", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "nickname", null: false
-    t.integer "term", null: false
+    t.integer "term"
     t.integer "visibility", default: 0, null: false
     t.integer "birth_month"
     t.integer "birth_day"
     t.string "hobby"
     t.string "day_off"
-    t.string "reason"
     t.string "learning"
-    t.string "study_time"
-    t.text "achievement"
-    t.text "recent_error"
-    t.string "github_url"
-    t.string "x_url"
     t.boolean "night_person"
     t.boolean "shy"
-    t.boolean "likes_errors"
-    t.boolean "likes_backend"
     t.boolean "indoor"
-    t.boolean "afraid_of_terminal"
-    t.text "dream_app"
     t.text "million_yen"
-    t.text "after_graduation"
     t.text "message"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "staff", default: false, null: false
+    t.string "portfolio_url"
+    t.string "personality"
+    t.string "charm_point"
+    t.string "favorite_food"
+    t.string "recommended_snack"
+    t.string "disliked_food"
+    t.string "current_obsession"
+    t.string "favorite_music"
+    t.text "secret"
+    t.text "magic"
+    t.text "desert_island"
+    t.text "favorite_topic"
+    t.boolean "likes_takenoko"
+    t.boolean "likes_cats"
+    t.boolean "plans_trips"
     t.index ["term"], name: "index_profiles_on_term"
     t.index ["user_id"], name: "index_profiles_on_user_id", unique: true
   end

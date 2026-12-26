@@ -46,7 +46,7 @@ class MyProfilesController < ApplicationController
 
   def profile_params
     params.expect(profile: [
-      :nickname, :term, :visibility, :birth_month, :birth_day, :photo, :github_url, :x_url,
+      :nickname, :term, :staff, :visibility, :birth_month, :birth_day, :photo, :portfolio_url,
       *Profile::SHORT_ANSWERS, *Profile::LONG_ANSWERS, *Profile::QUIZZES
     ])
   end

@@ -16,13 +16,27 @@ ja:
   flash:
     require_login: ログインしてください
     too_many_requests: 回数が多すぎます。少し待ってから、もう一度ためしてください
+  belonging:
+    term: "%{term}期"
+    staff: 運営
   home:
     index:
-      title: ようこそ！
-      write_message: まずは、自分のプロフを書いてみよう！
+      title: みんなのプロフ
+      term_title: "%{term}期のプロフ帳"
+      staff_title: 運営メンバーのプロフ帳
+      write_message: まだ自分のプロフがありません。書くと、ここに並びます！
       write: プロフを書く
-      list_message: ここに、みんなのプロフが並びます。ただいま準備中です。
-      show: 自分のプロフを見る
+      term: 期
+      all_terms: すべての期
+      word: さがす言葉
+      word_placeholder: 名前・趣味・好きな食べ物
+      search: さがす
+      my_term: 同期だけ見る
+      reset: 全員にもどす
+      count: "%{count}人"
+      empty: 見つかりませんでした。期や言葉を変えて、さがしてみてください。
+      hobby: 趣味
+      favorite_food: 好きな食べ物
   users:
     new:
       title: プロフ帳に登録する

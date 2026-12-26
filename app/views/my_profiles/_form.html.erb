@@ -10,7 +10,9 @@
       </div>
       <div class="field">
         <%= f.label :term, t(".term") %>
-        <%= f.number_field :term, required: true, min: 1, max: 999, inputmode: "numeric", placeholder: t(".term_placeholder") %>
+        <%= f.number_field :term, min: 1, max: 999, inputmode: "numeric", placeholder: t(".term_placeholder") %>
+        <label class="choice"><%= f.check_box :staff %><%= t(".staff") %></label>
+        <p class="help"><%= t(".staff_help") %></p>
       </div>
       <div class="field">
         <%= f.label :birth_month %>
@@ -19,14 +21,6 @@
       <div class="field">
         <%= f.label :birth_day %>
         <%= f.select :birth_day, (1..31).map { |day| [ "#{day}日", day ] }, include_blank: t(".blank") %>
-      </div>
-      <div class="field">
-        <%= f.label :hobby %>
-        <%= f.text_field :hobby, maxlength: 50 %>
-      </div>
-      <div class="field">
-        <%= f.label :day_off %>
-        <%= f.text_field :day_off, maxlength: 50 %>
       </div>
       <div class="field">
         <%= f.label :photo %>
@@ -40,28 +34,26 @@
   </section>
 
   <section class="form-section">
-    <h2><%= t(".programming") %></h2>
+    <h2><%= t(".personality") %></h2>
     <div class="form-grid">
-      <% %i[ reason learning study_time ].each do |name| %>
+      <% %i[ personality charm_point hobby day_off ].each do |name| %>
         <div class="field">
           <%= f.label name %>
           <%= f.text_field name, maxlength: 50 %>
         </div>
       <% end %>
-      <% %i[ achievement recent_error ].each do |name| %>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2><%= t(".favorites") %></h2>
+    <div class="form-grid">
+      <% %i[ favorite_food recommended_snack disliked_food current_obsession favorite_music ].each do |name| %>
         <div class="field">
           <%= f.label name %>
-          <%= f.text_area name, rows: 2, maxlength: 200 %>
+          <%= f.text_field name, maxlength: 50 %>
         </div>
       <% end %>
-      <div class="field">
-        <%= f.label :github_url %>
-        <%= f.url_field :github_url, placeholder: "https://github.com/ユーザー名" %>
-      </div>
-      <div class="field">
-        <%= f.label :x_url %>
-        <%= f.url_field :x_url, placeholder: "https://x.com/ユーザー名" %>
-      </div>
     </div>
   </section>
 
@@ -84,12 +76,26 @@
   <section class="form-section">
     <h2><%= t(".future") %></h2>
     <div class="form-grid">
-      <% %i[ dream_app million_yen after_graduation message ].each do |name| %>
+      <% %i[ secret million_yen magic desert_island favorite_topic message ].each do |name| %>
         <div class="field">
           <%= f.label name %>
           <%= f.text_area name, rows: 2, maxlength: 200 %>
         </div>
       <% end %>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2><%= t(".runteq") %></h2>
+    <div class="form-grid">
+      <div class="field">
+        <%= f.label :learning %>
+        <%= f.text_field :learning, maxlength: 50 %>
+      </div>
+      <div class="field">
+        <%= f.label :portfolio_url %>
+        <%= f.url_field :portfolio_url, placeholder: "https://" %>
+      </div>
     </div>
   </section>
 

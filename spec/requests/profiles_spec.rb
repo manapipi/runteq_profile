@@ -11,9 +11,9 @@ RSpec.describe "プロフ", type: :request do
       get new_my_profile_path
       expect(response).to have_http_status(:ok)
 
-      post my_profile_path, params: { profile: { nickname: "そらまめ", term: 72, visibility: "everyone", learning: "Rails基礎", shy: "true", indoor: "" } }
+      post my_profile_path, params: { profile: { nickname: "そらまめ", term: 72, visibility: "everyone", favorite_food: "プリン", shy: "true", indoor: "" } }
       get profile_path(user.reload.profile)
-      expect(response.body).to include("そらまめ", "72期", "Rails基礎", "実は人見知り")
+      expect(response.body).to include("そらまめ", "72期", "プリン", "実は人見知り")
       expect(response.body).not_to include("アウトドアよりインドア")
     end
 
@@ -21,6 +21,12 @@ RSpec.describe "プロフ", type: :request do
       post my_profile_path, params: { profile: { nickname: "", term: 72, visibility: "everyone" } }
       expect(response).to have_http_status(:unprocessable_content)
       expect(Profile.count).to eq(0)
+    end
+
+    it "運営の人は、期を空けたままプロフを書ける" do
+      post my_profile_path, params: { profile: { nickname: "うんえい", term: "", staff: "1", visibility: "everyone" } }
+      get profile_path(user.reload.profile)
+      expect(response.body).to include("うんえい", "運営")
     end
 
     it "プロフを書きなおせる" do

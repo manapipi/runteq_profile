@@ -1,0 +1,22 @@
+<%= link_to profile_path(profile), class: "card profile-card" do %>
+  <div class="card-holes note-<%= card_color(profile) %>" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="card-body">
+    <div class="profile-card-head">
+      <% if profile.photo.attached? %>
+        <%= image_tag photo_profile_path(profile, v: profile.photo.blob_id), alt: "", loading: "lazy", class: "avatar" %>
+      <% else %>
+        <span class="avatar note-<%= card_color(profile) %>" aria-hidden="true"><%= profile.nickname.first %></span>
+      <% end %>
+      <div>
+        <h2><%= profile.nickname %></h2>
+        <span><%= belonging(profile) %></span>
+      </div>
+    </div>
+    <% unless profile.visibility_everyone? %>
+      <span class="badge"><%= t("visibility.#{profile.visibility}.label") %></span>
+    <% end %>
+    <% if profile.message.present? %><p class="handwriting"><%= truncate(profile.message, length: 40) %></p><% end %>
+    <% if profile.hobby.present? %><p><strong><%= t("home.index.hobby") %></strong> <%= profile.hobby %></p><% end %>
+    <% if profile.favorite_food.present? %><p><strong><%= t("home.index.favorite_food") %></strong> <%= profile.favorite_food %></p><% end %>
+  </div>
+<% end %>

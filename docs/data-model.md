@@ -17,27 +17,21 @@
 |---|---|---|
 | user_id | bigint | だれのプロフか。必須、重複なし |
 | nickname | string | ニックネーム。必須 |
-| term | integer | 期（72期なら 72）。必須 |
+| term | integer | 期（72期なら 72）。運営の人だけは空でもよい |
+| staff | boolean | 運営メンバーか。必須 |
 | visibility | integer | 公開範囲。0: 非公開、1: 同じ期だけ、2: 全員に公開。必須 |
 | birth_month / birth_day | integer | 誕生日。生まれた年は持たない |
-| hobby | string | 趣味 |
-| day_off | string | 休日にしていること |
-| reason | string | 始めたきっかけ |
+| personality / charm_point | string | 性格、チャームポイント |
+| hobby / day_off | string | 趣味、休日にしていること |
+| favorite_food / recommended_snack / disliked_food | string | 好きな食べ物、おすすめのお菓子、苦手な食べ物 |
+| current_obsession / favorite_music | string | 最近ハマっていること、推し・好きな音楽 |
 | learning | string | いま勉強中のこと |
-| study_time | string | よく勉強する時間 |
-| achievement | text | 最近できるようになったこと |
-| recent_error | text | 最近ハマったエラー |
-| dream_app | text | もし、どんなアプリでも作れたら |
-| million_yen | text | もし100万円当たったら |
-| after_graduation | text | 卒業したらやりたいこと |
-| message | text | みんなへひとこと |
-| github_url / x_url | string | リンク |
-| night_person | boolean | 朝より夜のほうが集中できる |
-| shy | boolean | 実は人見知り |
-| likes_errors | boolean | エラーが出ると燃える |
-| likes_backend | boolean | 見た目より裏側を作るのが好き |
-| indoor | boolean | アウトドアよりインドア |
-| afraid_of_terminal | boolean | 黒い画面がまだこわい |
+| portfolio_url | string | ソーシャルポートフォリオの URL |
+| night_person / shy / indoor | boolean | ○×：夜型、人見知り、インドア派 |
+| likes_takenoko / likes_cats / plans_trips | boolean | ○×：たけのこ派、猫派、旅行は計画派 |
+| secret | text | 実はわたし… |
+| million_yen / magic / desert_island | text | 100万円、魔法、無人島 |
+| favorite_topic / message | text | ふられると喜ぶ話題、みんなへひとこと |
 
 - 写真は Active Storage（Rails の画像保存機能）を使うので、カラムは作らない
 - 星座は誕生日から計算するので、保存しない
@@ -49,6 +43,6 @@
 
 1. 自分のプロフ
 2. 「全員に公開」のプロフ
-3. 「同じ期だけ」で、自分と期が同じプロフ
+3. 「同じ期だけ」で、自分と期が同じプロフ（期がない人は、この設定を選べない）
 
 URL を直接打っても、見られないプロフは開けないようにする。

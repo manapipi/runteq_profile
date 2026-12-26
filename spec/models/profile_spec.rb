@@ -30,9 +30,31 @@ RSpec.describe Profile, type: :model do
     expect(build_profile(birth_month: 1, birth_day: 1).zodiac_sign).to eq("やぎ座")
   end
 
-  it "GitHub 以外の URL は GitHub の欄に入れられない" do
-    expect(build_profile(github_url: "https://github.com/soramame")).to be_valid
-    expect(build_profile(github_url: "javascript:alert(1)")).to be_invalid
+  it "リンクには https:// から始まる URL だけを入れられる" do
+    expect(build_profile(portfolio_url: "https://example.com/soramame")).to be_valid
+    expect(build_profile(portfolio_url: "javascript:alert(1)")).to be_invalid
+  end
+
+  it "運営の人は、期がなくても保存できる" do
+    expect(build_profile(term: nil, staff: true)).to be_valid
+  end
+
+  it "期がない人は「同じ期だけ」を選べない" do
+    expect(build_profile(term: nil, staff: true, visibility: :same_term)).to be_invalid
+  end
+
+  describe ".search" do
+    it "名前や勉強中のことから探せる" do
+      profile = create_profile(user, learning: "Rails基礎")
+      expect(Profile.search("そら")).to include(profile)
+      expect(Profile.search("rails")).to include(profile)
+      expect(Profile.search("水族館")).not_to include(profile)
+    end
+
+    it "% や _ は、ふつうの文字として探す" do
+      create_profile(user)
+      expect(Profile.search("%")).to be_empty
+    end
   end
 
   describe ".visible_to" do

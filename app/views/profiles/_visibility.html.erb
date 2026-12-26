@@ -5,6 +5,7 @@
   </div>
   <div class="visibility-buttons">
     <% %w[ everyone same_term hidden ].each do |visibility| %>
+      <% next if visibility == "same_term" && profile.term.blank? %>
       <% selected = profile.visibility == visibility %>
       <%= button_to t("visibility.#{visibility}.label"), my_profile_visibility_path, method: :patch,
             params: { profile: { visibility: visibility } }, aria: { pressed: selected },
