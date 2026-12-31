@@ -33,6 +33,14 @@ RSpec.describe "プロフ", type: :request do
       expect(response.body).to include("card-holes note-purple")
     end
 
+    it "MBTI と RUNTEQ に入ったきっかけを書ける" do
+      profile = create_profile(user)
+      patch my_profile_path, params: { profile: { mbti: "INFP", joined_reason: "モノづくりがしたくなったから" } }
+
+      get profile_path(profile)
+      expect(response.body).to include("INFP", "RUNTEQに入ったきっかけ", "モノづくりがしたくなったから")
+    end
+
     it "運営の人は、期を空けたままプロフを書ける" do
       post my_profile_path, params: { profile: { nickname: "うんえい", term: "", staff: "1", visibility: "everyone" } }
       get profile_path(user.reload.profile)

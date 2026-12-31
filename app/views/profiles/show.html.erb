@@ -20,6 +20,7 @@
         <% if @profile.birthday? %>
           <p><%= marker("#{@profile.birth_month}月#{@profile.birth_day}日", :yellow) %> 生まれの <%= marker(@profile.zodiac_sign, :yellow) %> だよ☆</p>
         <% end %>
+        <% if @profile.mbti %><p>MBTIは <%= marker(@profile.mbti, :pink) %> だよ☆</p><% end %>
         <% if @profile.personality.present? %><p>性格をひとことで言うと <%= marker(@profile.personality, :green) %> かな！</p><% end %>
         <% if @profile.charm_point.present? %><p>チャームポイントは <%= marker(@profile.charm_point, :blue) %> だよ♪</p><% end %>
         <% if @profile.hobby.present? %><p>趣味は <%= marker(@profile.hobby, :purple) %> だよ！</p><% end %>
@@ -29,7 +30,7 @@
 
     <div class="profile-grid">
       <% { favorite_food: :pink, recommended_snack: :orange, disliked_food: :blue, current_obsession: :green, favorite_music: :purple,
-            secret: :pink, million_yen: :orange, magic: :blue, desert_island: :green, favorite_topic: :purple, learning: :blue }.each do |name, color| %>
+            secret: :pink, million_yen: :orange, magic: :blue, desert_island: :green, favorite_topic: :purple, joined_reason: :pink, learning: :blue }.each do |name, color| %>
         <% if @profile[name].present? %>
           <section class="note note-<%= color %>">
             <h2><%= Profile.human_attribute_name(name) %></h2>

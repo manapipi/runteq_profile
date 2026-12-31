@@ -24,9 +24,11 @@
 | visibility | integer | 公開範囲。0: 非公開、1: 同じ期だけ、2: 全員に公開。必須 |
 | birth_month / birth_day | integer | 誕生日。生まれた年は持たない |
 | personality / charm_point | string | 性格、チャームポイント |
+| mbti | string | MBTI の16タイプ（INFP など）。選んでいないときは空 |
 | hobby / day_off | string | 趣味、休日にしていること |
 | favorite_food / recommended_snack / disliked_food | string | 好きな食べ物、おすすめのお菓子、苦手な食べ物 |
 | current_obsession / favorite_music | string | 最近ハマっていること、推し・好きな音楽 |
+| joined_reason | text | RUNTEQ に入ったきっかけ |
 | learning | string | いま勉強中のこと |
 | portfolio_url | string | ソーシャルポートフォリオの URL |
 | night_person / shy / indoor | boolean | ○×：夜型、人見知り、インドア派 |

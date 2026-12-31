@@ -41,6 +41,13 @@ RSpec.describe Profile, type: :model do
     expect(build_profile(color: "black")).to be_invalid
   end
 
+  it "MBTI は、16タイプの中からだけ選べる" do
+    expect(Profile::MBTI_TYPES.uniq.size).to eq(16)
+    expect(build_profile(mbti: "INFP")).to be_valid
+    expect(build_profile(mbti: "")).to be_valid
+    expect(build_profile(mbti: "ABCD")).to be_invalid
+  end
+
   it "運営の人は、期がなくても保存できる" do
     expect(build_profile(term: nil, staff: true)).to be_valid
   end

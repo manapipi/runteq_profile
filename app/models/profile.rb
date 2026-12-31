@@ -6,9 +6,15 @@ class Profile < ApplicationRecord
     personality charm_point hobby day_off favorite_food recommended_snack disliked_food
     current_obsession favorite_music learning
   ].freeze
-  LONG_ANSWERS = %i[ secret million_yen magic desert_island favorite_topic message ].freeze
+  LONG_ANSWERS = %i[ secret million_yen magic desert_island favorite_topic message joined_reason ].freeze
+  MBTI_TYPES = %w[
+    INTJ INTP ENTJ ENTP INFJ INFP ENFJ ENFP
+    ISTJ ISFJ ESTJ ESFJ ISTP ISFP ESTP ESFP
+  ].freeze
   COLORS = %w[ pink blue yellow green orange purple ].freeze
-  SEARCH_COLUMNS = %w[ nickname call_name hobby favorite_food current_obsession favorite_music learning message ].freeze
+  SEARCH_COLUMNS = %w[
+    nickname call_name mbti hobby favorite_food current_obsession favorite_music learning joined_reason message
+  ].freeze
   PHOTO_TYPES = %w[ image/png image/jpeg image/webp ].freeze
 
   # [ その星座の最後の日（月×100＋日）, 星座 ]
@@ -28,12 +34,13 @@ class Profile < ApplicationRecord
   enum :visibility, { hidden: 0, same_term: 1, everyone: 2 }, prefix: true, validate: true
 
   normalizes :nickname, :call_name, :portfolio_url, with: ->(value) { value.strip }
-  normalizes :color, with: ->(value) { value.presence }
+  normalizes :color, :mbti, with: ->(value) { value.presence }
 
   validates :user_id, uniqueness: true
   validates :nickname, presence: true, length: { maximum: 20 }
   validates :call_name, length: { maximum: 20 }
   validates :color, inclusion: { in: COLORS }, allow_nil: true
+  validates :mbti, inclusion: { in: MBTI_TYPES }, allow_nil: true
   # 期は必須。ただし、運営の人はなくてもよい
   validates :term, presence: true, unless: :staff?
   validates :term, numericality: { only_integer: true, in: 1..999 }, allow_blank: true

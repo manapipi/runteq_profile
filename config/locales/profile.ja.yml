@@ -16,12 +16,14 @@ ja:
         day_off: 休日にしていること
         staff: 運営メンバー
         personality: 性格をひとことで言うと
+        mbti: MBTI
         charm_point: チャームポイント
         favorite_food: 好きな食べ物
         recommended_snack: おすすめのお菓子
         disliked_food: 苦手な食べ物
         current_obsession: 最近ハマっていること
         favorite_music: 推し・好きな音楽
+        joined_reason: RUNTEQに入ったきっかけ
         learning: いま勉強中のこと
         portfolio_url: ソーシャルポートフォリオの URL
         night_person: 朝より夜のほうが集中できる

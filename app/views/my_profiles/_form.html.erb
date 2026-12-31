@@ -50,6 +50,10 @@
   <section class="form-section">
     <h2><%= t(".personality") %></h2>
     <div class="form-grid">
+      <div class="field">
+        <%= f.label :mbti %>
+        <%= f.select :mbti, Profile::MBTI_TYPES, include_blank: t(".blank") %>
+      </div>
       <% %i[ personality charm_point hobby day_off ].each do |name| %>
         <div class="field">
           <%= f.label name %>
@@ -102,6 +106,10 @@
   <section class="form-section">
     <h2><%= t(".runteq") %></h2>
     <div class="form-grid">
+      <div class="field">
+        <%= f.label :joined_reason %>
+        <%= f.text_area :joined_reason, rows: 2, maxlength: 200 %>
+      </div>
       <div class="field">
         <%= f.label :learning %>
         <%= f.text_field :learning, maxlength: 50 %>
