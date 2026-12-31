@@ -17,12 +17,12 @@
         <h1><%= @profile.nickname %></h1>
         <p><%= marker(belonging(@profile), :pink) %> だよ！</p>
         <% if @profile.birthday? %>
-          <p><%= marker("#{@profile.birth_month}月#{@profile.birth_day}日", :yellow) %> 生まれの <%= marker(@profile.zodiac_sign, :yellow) %></p>
+          <p><%= marker("#{@profile.birth_month}月#{@profile.birth_day}日", :yellow) %> 生まれの <%= marker(@profile.zodiac_sign, :yellow) %> だよ☆</p>
         <% end %>
-        <% if @profile.personality.present? %><p>性格をひとことで言うと <%= marker(@profile.personality, :green) %></p><% end %>
-        <% if @profile.charm_point.present? %><p>チャームポイントは <%= marker(@profile.charm_point, :blue) %></p><% end %>
-        <% if @profile.hobby.present? %><p>趣味は <%= marker(@profile.hobby, :purple) %></p><% end %>
-        <% if @profile.day_off.present? %><p>休日にしていることは <%= marker(@profile.day_off, :orange) %></p><% end %>
+        <% if @profile.personality.present? %><p>性格をひとことで言うと <%= marker(@profile.personality, :green) %> かな！</p><% end %>
+        <% if @profile.charm_point.present? %><p>チャームポイントは <%= marker(@profile.charm_point, :blue) %> だよ♪</p><% end %>
+        <% if @profile.hobby.present? %><p>趣味は <%= marker(@profile.hobby, :purple) %> だよ！</p><% end %>
+        <% if @profile.day_off.present? %><p>休日にしていることは <%= marker(@profile.day_off, :orange) %> だよ♪</p><% end %>
       </div>
     </section>
 
