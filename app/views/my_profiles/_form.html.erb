@@ -9,6 +9,11 @@
         <%= f.text_field :nickname, required: true, maxlength: 20 %>
       </div>
       <div class="field">
+        <%= f.label :call_name %>
+        <%= f.text_field :call_name, maxlength: 20, placeholder: t(".call_name_placeholder") %>
+        <p class="help"><%= t(".call_name_help") %></p>
+      </div>
+      <div class="field">
         <%= f.label :term, t(".term") %>
         <%= f.number_field :term, min: 1, max: 999, inputmode: "numeric", placeholder: t(".term_placeholder") %>
         <label class="choice"><%= f.check_box :staff %><%= t(".staff") %></label>
@@ -31,6 +36,15 @@
         <% end %>
       </div>
     </div>
+    <fieldset class="field">
+      <legend><%= Profile.human_attribute_name(:color) %></legend>
+      <div class="choices">
+        <% Profile::COLORS.each do |color| %>
+          <label class="choice"><%= f.radio_button :color, color %><span class="color-sample note-<%= color %>" aria-hidden="true"></span><%= t("colors.#{color}") %></label>
+        <% end %>
+        <label class="choice"><%= f.radio_button :color, "" %><%= t("colors.auto") %></label>
+      </div>
+    </fieldset>
   </section>
 
   <section class="form-section">

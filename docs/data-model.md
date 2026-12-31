@@ -17,6 +17,8 @@
 |---|---|---|
 | user_id | bigint | だれのプロフか。必須、重複なし |
 | nickname | string | ニックネーム。必須 |
+| call_name | string | 「〇〇って呼んでね！」の〇〇 |
+| color | string | プロフの色（pink、blue、yellow、green、orange、purple）。選んでいないときは空 |
 | term | integer | 期（72期なら 72）。運営の人だけは空でもよい |
 | staff | boolean | 運営メンバーか。必須 |
 | visibility | integer | 公開範囲。0: 非公開、1: 同じ期だけ、2: 全員に公開。必須 |

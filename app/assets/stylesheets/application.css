@@ -94,6 +94,7 @@ legend { padding: 0; font-weight: 700; }
 .choices { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .choice, .field label.choice { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; }
 .choice input[type="radio"], .choice input[type="checkbox"] { flex: none; width: 20px; min-height: 0; height: 20px; margin: 0; padding: 0; accent-color: var(--ink); }
+.color-sample { width: 28px; height: 28px; border: 2px solid var(--ink); border-radius: 50%; }
 .visibility-field { padding: 20px; border-radius: 20px; background: var(--yellow); }
 .visibility-field legend { float: left; width: 100%; margin-bottom: 12px; font-size: 20px; }
 .visibility-field .choices { clear: both; margin-bottom: 12px; }

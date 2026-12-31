@@ -1,9 +1,7 @@
 module ProfilesHelper
-  CARD_COLORS = %w[ pink blue yellow green orange purple ].freeze
-
-  # プロフごとに、いつも同じ色のカードになるようにする
+  # カードの色。本人が選んでいないときは、プロフごとにいつも同じ色になるようにする
   def card_color(profile)
-    CARD_COLORS[profile.id % CARD_COLORS.size]
+    profile.color || Profile::COLORS[profile.id % Profile::COLORS.size]
   end
 
   # 「72期」「運営」「72期・運営」のように、その人の所属を表す

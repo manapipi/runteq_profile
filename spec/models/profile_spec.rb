@@ -35,6 +35,12 @@ RSpec.describe Profile, type: :model do
     expect(build_profile(portfolio_url: "javascript:alert(1)")).to be_invalid
   end
 
+  it "プロフの色は、決まった色だけを選べる" do
+    expect(build_profile(color: "blue")).to be_valid
+    expect(build_profile(color: "")).to be_valid
+    expect(build_profile(color: "black")).to be_invalid
+  end
+
   it "運営の人は、期がなくても保存できる" do
     expect(build_profile(term: nil, staff: true)).to be_valid
   end

@@ -5,6 +5,8 @@ ja:
     attributes:
       profile:
         nickname: ニックネーム
+        call_name: 呼んでほしい名前
+        color: プロフの色
         term: 期
         visibility: だれに見せる？
         birth_month: 誕生日（月）
@@ -56,6 +58,14 @@ ja:
     hidden:
       label: 非公開
       help: 自分だけが見られます。書いた内容は消えません
+  colors:
+    pink: ピンク
+    blue: 水色
+    yellow: 黄色
+    green: 緑
+    orange: オレンジ
+    purple: 紫
+    auto: おまかせ
   my_profiles:
     new:
       title: プロフを書く
@@ -74,6 +84,8 @@ ja:
       quiz: ○×コーナー
       future: もしも・話のきっかけ
       nickname: ニックネーム（必須）
+      call_name_placeholder: "例：そらちゃん"
+      call_name_help: プロフに「〇〇 って呼んでね！」と出ます
       term: 期（数字だけ）
       staff: 運営メンバーです
       staff_help: 運営の人はチェックしてください。期がない人は、期を空けたままで大丈夫です

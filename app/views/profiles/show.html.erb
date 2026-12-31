@@ -2,19 +2,20 @@
 <%= render "visibility", profile: @profile if @profile.owned_by?(current_user) %>
 
 <article class="card">
-  <div class="card-holes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="card-holes <%= "note-#{@profile.color}" if @profile.color %>" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
   <div class="card-body">
     <section class="profile-top">
       <div class="profile-side">
         <% if @profile.photo? %>
           <%= image_tag photo_profile_path(@profile, v: @profile.photo_updated_at.to_i), alt: t(".photo_alt", name: @profile.nickname), class: "profile-photo" %>
         <% else %>
-          <span class="profile-photo" aria-hidden="true"><%= @profile.nickname.first %></span>
+          <span class="profile-photo <%= "note-#{@profile.color}" if @profile.color %>" aria-hidden="true"><%= @profile.nickname.first %></span>
         <% end %>
         <%= link_to t(".portfolio"), https_url(@profile.portfolio_url), target: "_blank", rel: "noopener noreferrer" if @profile.portfolio_url.present? %>
       </div>
       <div class="profile-lines">
         <h1><%= @profile.nickname %></h1>
+        <% if @profile.call_name.present? %><p><%= marker(@profile.call_name, :yellow) %> って呼んでね！</p><% end %>
         <p><%= marker(belonging(@profile), :pink) %> だよ！</p>
         <% if @profile.birthday? %>
           <p><%= marker("#{@profile.birth_month}月#{@profile.birth_day}日", :yellow) %> 生まれの <%= marker(@profile.zodiac_sign, :yellow) %> だよ☆</p>

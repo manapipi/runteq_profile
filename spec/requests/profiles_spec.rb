@@ -23,6 +23,16 @@ RSpec.describe "プロフ", type: :request do
       expect(Profile.count).to eq(0)
     end
 
+    it "色と呼んでほしい名前を変えられる" do
+      profile = create_profile(user)
+      patch my_profile_path, params: { profile: { color: "purple", call_name: "そらちゃん" } }
+
+      get profile_path(profile)
+      expect(response.body).to include("card-holes note-purple", "そらちゃん", "って呼んでね！")
+      get root_path
+      expect(response.body).to include("card-holes note-purple")
+    end
+
     it "運営の人は、期を空けたままプロフを書ける" do
       post my_profile_path, params: { profile: { nickname: "うんえい", term: "", staff: "1", visibility: "everyone" } }
       get profile_path(user.reload.profile)
